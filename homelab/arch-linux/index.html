@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Arch Linux Setup · m4gicxleep</title>
+  <meta name="description" content="Arch and Windows 11 on the same PC, two Btrfs subvolumes and a long wait during boot." />
+  <link rel="canonical" href="https://m4gicxleep.github.io/homelab/arch-linux/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="m4gicxleep" />
+  <meta property="og:title" content="My Arch Linux Setup" />
+  <meta property="og:description" content="Arch and Windows 11 on the same PC, two Btrfs subvolumes and a long wait during boot." />
+  <meta property="og:url" content="https://m4gicxleep.github.io/homelab/arch-linux/" />
+  <meta property="og:image" content="https://m4gicxleep.github.io/homelab/arch-linux/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="My Arch Linux Setup · m4gicxleep homelab notes" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="/" class="nav-logo">m4gicxleep<span>_</span></a>
+        <ul class="nav-links">
+          <li><a href="/about/">about</a></li>
+          <li><a href="/pentest-red-team/">pentest &amp; red team</a></li>
+          <li><a href="/embedded-security/">embedded security</a></li>
+          <li><a href="/hardware-hacking/">hardware hacking</a></li>
+          <li><a href="/reverse-engineering/">reverse engineering</a></li>
+          <li><a href="/ctfs/">ctfs</a></li>
+          <li><a href="/homelab/">homelab</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <div class="post-header">
+        <div class="post-meta">
+          <a href="/homelab/" class="post-category">homelab</a>
+        </div>
+
+        <h1>My Arch Linux Setup</h1>
+
+        <p class="post-summary">Arch and Windows 11 on the same PC, two Btrfs subvolumes and a long wait during boot.</p>
+
+        <div class="post-tags">
+          <span class="post-tag">arch-linux</span>
+          <span class="post-tag">btrfs</span>
+          <span class="post-tag">kde-plasma</span>
+          <span class="post-tag">nvidia</span>
+          <span class="post-tag">systemd</span>
+        </div>
+      </div>
+
+      <dl class="writeup-info">
+        <dt>CPU</dt>   <dd>AMD Ryzen 5 PRO 4650G</dd>
+        <dt>GPU</dt>   <dd>NVIDIA GTX 1650</dd>
+        <dt>Board</dt> <dd>Gigabyte B550M Aorus Elite</dd>
+        <dt>RAM</dt>   <dd>16 GB DDR4</dd>
+      </dl>
+
+      <article class="post-body">
+        <p>
+          I installed Arch manually alongside Windows 11, with GRUB in UEFI mode.
+          On the Arch side I went with KDE Plasma, SDDM and NetworkManager. I also set up SSH
+          and installed the NVIDIA drivers.
+        </p>
+
+        <span class="code-label">Check the GTX 1650 and driver</span>
+        <pre><code>nvidia-smi</code></pre>
+
+        <h2>// One filesystem, two subvolumes</h2>
+        <p>
+          I used Btrfs with <code>@</code> mounted at <code>/</code> and <code>@home</code>
+          at <code>/home</code>. Both use Zstandard compression at level 3.
+        </p>
+
+        <span class="code-label">Mount options · / then /home</span>
+        <pre><code>subvol=@,compress=zstd:3
+subvol=@home,compress=zstd:3</code></pre>
+
+        <p>
+          <code>lsblk</code> shows me the partitions. To see which subvolume is actually
+          mounted where, I check <code>findmnt</code>.
+        </p>
+
+        <span class="code-label">Disks and mounts</span>
+        <pre><code>lsblk
+findmnt
+sudo btrfs subvolume list /</code></pre>
+
+        <h2>// Where did those 43 seconds go?</h2>
+        <p>
+          While looking at boot times, I noticed roughly 43 seconds next to a disk partition
+          in the systemd timings.
+        </p>
+
+        <span class="code-label">Boot timing</span>
+        <pre><code>systemd-analyze
+systemd-analyze blame
+systemd-analyze critical-chain</code></pre>
+
+        <p>
+          A lot of things start in parallel. I checked the critical chain because seeing
+          43 seconds in <code>blame</code> alone doesn't tell me how long the desktop
+          actually waited for that partition. I don't have a confirmed fix for it.
+        </p>
+      </article>
+
+      <nav class="post-nav" aria-label="Project navigation">
+        <a href="/homelab/" class="prev">Back to Homelab</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <a href="https://github.com/m4gicxleep" target="_blank" rel="noopener">github</a>
+        &nbsp;·&nbsp; m4gicxleep &copy; 2026
+      </p>
+    </div>
+  </footer>
+
+  <script src="/bg.js"></script>
+</body>
+</html>

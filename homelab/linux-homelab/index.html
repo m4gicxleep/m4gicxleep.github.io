@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Linux Homelab · m4gicxleep</title>
+  <meta name="description" content="Debian 13, Docker Compose and a handful of services on an old Dell OptiPlex with 4 GB of RAM." />
+  <link rel="canonical" href="https://m4gicxleep.github.io/homelab/linux-homelab/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="m4gicxleep" />
+  <meta property="og:title" content="My Linux Homelab" />
+  <meta property="og:description" content="Debian 13, Docker Compose and a handful of services on an old Dell OptiPlex with 4 GB of RAM." />
+  <meta property="og:url" content="https://m4gicxleep.github.io/homelab/linux-homelab/" />
+  <meta property="og:image" content="https://m4gicxleep.github.io/homelab/linux-homelab/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="My Linux Homelab · m4gicxleep homelab notes" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="/" class="nav-logo">m4gicxleep<span>_</span></a>
+        <ul class="nav-links">
+          <li><a href="/about/">about</a></li>
+          <li><a href="/pentest-red-team/">pentest &amp; red team</a></li>
+          <li><a href="/embedded-security/">embedded security</a></li>
+          <li><a href="/hardware-hacking/">hardware hacking</a></li>
+          <li><a href="/reverse-engineering/">reverse engineering</a></li>
+          <li><a href="/ctfs/">ctfs</a></li>
+          <li><a href="/homelab/">homelab</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <div class="post-header">
+        <div class="post-meta">
+          <a href="/homelab/" class="post-category">homelab</a>
+        </div>
+
+        <h1>My Linux Homelab</h1>
+
+        <p class="post-summary">Debian 13, Docker Compose and a handful of services on an old Dell OptiPlex with 4 GB of RAM.</p>
+
+        <div class="post-tags">
+          <span class="post-tag">debian</span>
+          <span class="post-tag">docker</span>
+          <span class="post-tag">docker-compose</span>
+          <span class="post-tag">dns</span>
+          <span class="post-tag">self-hosting</span>
+        </div>
+      </div>
+
+      <article class="post-body">
+        <p>
+          I had an old Dell OptiPlex 7010 with 4 GB of RAM and a 500 GB HDD.
+          I put Debian 13 on it and started deploying containers with Docker Compose.
+        </p>
+        <p>
+          I've tried AdGuard Home for DNS filtering, Jellyfin for media, FreshRSS
+          for RSS feeds, IT-Tools, Homepage and Syncthing. Some of these may be offline.
+        </p>
+
+        <h2>// How much of those 4 GB am I using?</h2>
+        <p>
+          I check memory per container first, then look at RAM and disk space on the host.
+        </p>
+        <span class="code-label">Containers, RAM and disk space</span>
+        <pre><code>docker stats
+free -h
+df -h</code></pre>
+
+        <p id="memory-note">
+          Here's what I saw in <code>docker stats</code>. Each number is a single reading, so I wouldn't use this as a benchmark.
+        </p>
+
+        <table aria-describedby="memory-note">
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">Memory usage</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">FreshRSS</th><td>~12 MiB</td></tr>
+            <tr><th scope="row">IT-Tools</th><td>~10.7 MiB</td></tr>
+            <tr><th scope="row">Jellyfin</th><td>~273 MiB</td></tr>
+          </tbody>
+        </table>
+
+        <h2>// Is it running? Is it listening?</h2>
+        <p>
+          Some services gave me trouble on startup. From the Compose directory
+          I check which containers are up, which ports Docker published and
+          what happened during startup.
+        </p>
+
+        <span class="code-label">Container status and startup logs</span>
+        <pre><code>docker compose ps
+docker compose logs</code></pre>
+
+        <p>
+          For AdGuard Home I check which process has port 53 on the host,
+          both TCP and UDP. Then I run
+          <code>nslookup</code> on the client to see which DNS server it's asking.
+        </p>
+
+        <span class="code-label">Listening ports on the OptiPlex</span>
+        <pre><code>sudo ss -tulpn</code></pre>
+
+        <span class="code-label">DNS lookup from a client</span>
+        <pre><code>nslookup example.com</code></pre>
+
+        <p>
+          If the client is asking a different resolver that never forwards the query
+          to AdGuard Home, I can change the filters all day and it won't make a difference.
+        </p>
+      </article>
+
+      <nav class="post-nav" aria-label="Project navigation">
+        <a href="/homelab/" class="prev">Back to Homelab</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <a href="https://github.com/m4gicxleep" target="_blank" rel="noopener">github</a>
+        &nbsp;·&nbsp; m4gicxleep &copy; 2026
+      </p>
+    </div>
+  </footer>
+
+  <script src="/bg.js"></script>
+</body>
+</html>

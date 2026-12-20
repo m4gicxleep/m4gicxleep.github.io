@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experimenting with Hermes AI Agent · m4gicxleep</title>
+  <meta name="description" content="My first experiments with Hermes, OpenCode Console and MCP tools." />
+  <link rel="canonical" href="https://m4gicxleep.github.io/homelab/hermes-agent/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="m4gicxleep" />
+  <meta property="og:title" content="Experimenting with Hermes AI Agent" />
+  <meta property="og:description" content="My first experiments with Hermes, OpenCode Console and MCP tools." />
+  <meta property="og:url" content="https://m4gicxleep.github.io/homelab/hermes-agent/" />
+  <meta property="og:image" content="https://m4gicxleep.github.io/homelab/hermes-agent/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Experimenting with Hermes AI Agent · m4gicxleep homelab notes" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="/" class="nav-logo">m4gicxleep<span>_</span></a>
+        <ul class="nav-links">
+          <li><a href="/about/">about</a></li>
+          <li><a href="/pentest-red-team/">pentest &amp; red team</a></li>
+          <li><a href="/embedded-security/">embedded security</a></li>
+          <li><a href="/hardware-hacking/">hardware hacking</a></li>
+          <li><a href="/reverse-engineering/">reverse engineering</a></li>
+          <li><a href="/ctfs/">ctfs</a></li>
+          <li><a href="/homelab/">homelab</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <div class="post-header">
+        <div class="post-meta">
+          <a href="/homelab/" class="post-category">homelab</a>
+          <span class="post-tag">Work in Progress</span>
+        </div>
+
+        <h1>Experimenting with Hermes AI Agent</h1>
+
+        <p class="post-summary">My first experiments with Hermes, OpenCode Console and MCP tools.</p>
+
+        <div class="post-tags">
+          <span class="post-tag">hermes-agent</span>
+          <span class="post-tag">opencode</span>
+          <span class="post-tag">cli</span>
+          <span class="post-tag">mcp</span>
+        </div>
+      </div>
+
+      <article class="post-body">
+        <p>
+          I've been using Hermes from the CLI. I configured the model provider through
+          OpenCode Console, signed in and checked which models I could use.
+        </p>
+
+        <span class="code-label">Setup and status</span>
+        <pre><code>npx @opencode/console setup hermes
+npx @opencode/console status</code></pre>
+
+        <p>
+          I've also started poking around with MCP tools. I'm still figuring out
+          which ones I'd actually use.
+        </p>
+
+        <h2>// What I want to try next</h2>
+        <p>
+          I'd like to ask Hermes about something I wrote in Obsidian or have it
+          help me check on the <a href="/homelab/linux-homelab/">OptiPlex</a>.
+          Those are still ideas.
+        </p>
+        <p>
+          The plan is to connect local and cloud models, tools and a few agents
+          without spending much. I'd like to try having agents work together on
+          research and development, then play around with voice commands, Alexa
+          and home automation.
+        </p>
+      </article>
+
+      <nav class="post-nav" aria-label="Project navigation">
+        <a href="/homelab/" class="prev">Back to Homelab</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <a href="https://github.com/m4gicxleep" target="_blank" rel="noopener">github</a>
+        &nbsp;·&nbsp; m4gicxleep &copy; 2026
+      </p>
+    </div>
+  </footer>
+
+  <script src="/bg.js"></script>
+</body>
+</html>
