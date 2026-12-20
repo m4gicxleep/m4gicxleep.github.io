@@ -15,23 +15,19 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="My Arch Linux Setup · m4gicxleep homelab notes" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
-  <canvas id="bg" aria-hidden="true"></canvas>
-
   <header>
     <div class="container">
-      <nav>
-        <a href="/" class="nav-logo">m4gicxleep<span>_</span></a>
+      <nav aria-label="Main">
+        <a href="/" class="nav-logo">m4gicxleep<span aria-hidden="true">_</span></a>
         <ul class="nav-links">
-          <li><a href="/about/">about</a></li>
-          <li><a href="/embedded-security/">embedded security</a></li>
-          <li><a href="/hardware-hacking/">hardware hacking</a></li>
-          <li><a href="/reverse-engineering/">reverse engineering</a></li>
-          <li><a href="/ctfs/">ctfs</a></li>
-          <li><a href="/homelab/">homelab</a></li>
+          <li><a href="/#notes">Notes</a></li>
+          <li><a href="/homelab/">Homelab</a></li>
+          <li><a href="/about/">About</a></li>
         </ul>
       </nav>
     </div>
@@ -129,6 +125,5 @@ systemd-analyze critical-chain</code></pre>
     </div>
   </footer>
 
-  <script src="/bg.js"></script>
 </body>
 </html>

@@ -3,89 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>m4gicxleep · offensive security notes</title>
+  <title>magicxleep · personal lab</title>
   <meta name="description" content="Offensive Security, Embedded Security, Hardware Hacking, Reverse Engineering, CTFs, and homelab notes." />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="canonical" href="https://m4gicxleep.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="magicxleep · personal lab" />
+  <meta property="og:description" content="My notes on firmware, hardware hacking, reverse engineering, CTFs and Linux." />
+  <meta property="og:url" content="https://m4gicxleep.github.io/" />
+  <meta property="og:image" content="https://m4gicxleep.github.io/assets/workshop.png" />
+  <meta property="og:image:alt" content="magicxleep · A wizard inspecting a stick of RAM at the workbench" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
-<body>
-
-  <canvas id="bg"></canvas>
+<body class="home">
 
   <!-- ── Nav ── -->
   <header>
     <div class="container">
-      <nav>
-        <a href="/" class="nav-logo">m4gicxleep<span>_</span></a>
+      <nav aria-label="Main">
+        <a href="/" class="nav-logo">m4gicxleep<span aria-hidden="true">_</span></a>
         <ul class="nav-links">
-          <li><a href="/about/">about</a></li>
-          <li><a href="/embedded-security/">embedded security</a></li>
-          <li><a href="/hardware-hacking/">hardware hacking</a></li>
-          <li><a href="/reverse-engineering/">reverse engineering</a></li>
-          <li><a href="/ctfs/">ctfs</a></li>
-          <li><a href="/homelab/">homelab</a></li>
+          <li><a href="/#notes">Notes</a></li>
+          <li><a href="/homelab/">Homelab</a></li>
+          <li><a href="/about/">About</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- ── Hero ── -->
-  <main>
-    <div class="container">
-      <section class="hero">
-        <p class="hero-label">// offensive security</p>
-        <h1>
-          embedded<br>
-          &amp; hardware<span class="cursor"></span>
-        </h1>
-        <p>
-          Offensive Security, Embedded Security, Hardware Hacking,
-          Reverse Engineering, CTFs, and my homelab.
-        </p>
-      </section>
-
-      <!-- ── Sections grid ── -->
-      <p class="section-title">explore</p>
-
-      <div class="grid">
-        <a href="/about/" class="card">
-          <span class="card-tag">01</span>
-          <h2>About</h2>
-          <p>About me and this site.</p>
-          <span class="card-arrow">→</span>
-        </a>
-        <a href="/embedded-security/" class="card">
-          <span class="card-tag">02</span>
-          <h2>Embedded Security</h2>
-          <p>Embedded security labs and notes.</p>
-          <span class="card-arrow">→</span>
-        </a>
-        <a href="/hardware-hacking/" class="card">
-          <span class="card-tag">03</span>
-          <h2>Hardware Hacking</h2>
-          <p>Hardware hacking labs and notes.</p>
-          <span class="card-arrow">→</span>
-        </a>
-        <a href="/reverse-engineering/" class="card">
-          <span class="card-tag">04</span>
-          <h2>Reverse Engineering</h2>
-          <p>Binaries, game hacking, and malware.</p>
-          <span class="card-arrow">→</span>
-        </a>
-        <a href="/ctfs/" class="card">
-          <span class="card-tag">05</span>
-          <h2>CTFs</h2>
-          <p>Write-ups and challenges.</p>
-          <span class="card-arrow">→</span>
-        </a>
-        <a href="/homelab/" class="card">
-          <span class="card-tag">06</span>
-          <h2>Homelab</h2>
-          <p>My Arch setup, an old OptiPlex, and experiments with AI agents.</p>
-          <span class="card-arrow" aria-hidden="true">→</span>
+  <main class="container">
+    <section class="hero">
+      <div class="intro">
+        <p class="hero-label">Personal lab</p>
+        <h1><img src="/assets/magicxleep.svg" width="425" height="65" alt="magicxleep" /></h1>
+        <p class="byline">tech <span>▪</span> games <span>▪</span> hardware</p>
+        <p>I take things apart, read firmware and run a homelab on an old OptiPlex.</p>
+        <a class="channel" href="https://www.youtube.com/@magicxleep404" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 17" width="17" height="14" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M4 1Q0 1 0 8.5T4 16H20Q24 16 24 8.5T20 1ZM10 5V12L16 8.5Z"/>
+          </svg>
+          @magicxleep404
         </a>
       </div>
 
-    </div>
+      <div class="workshop">
+        <img src="/assets/workshop.svg" width="510" height="345"
+             alt="A wizard inspecting a stick of RAM beside a green CRT monitor" />
+        <span class="firmware" aria-hidden="true">firmware.bin</span>
+        <span class="arch" aria-hidden="true">arch btw</span>
+        <span class="mana" aria-hidden="true">+4 GB mana</span>
+        <details class="monitor">
+          <summary aria-label="Look behind the monitor"></summary>
+          <img src="/assets/apprentice.svg" width="88" height="100"
+               alt="You found the wizard’s apprentice, a little ghost in a purple hat and headphones!" />
+          <span class="secret" aria-hidden="true">yamato.sys</span>
+        </details>
+      </div>
+    </section>
+
+    <section id="notes" aria-labelledby="notes-title">
+      <h2 class="section-title" id="notes-title">Notes <a href="#explore">← Explore</a></h2>
+      <ul class="post-list">
+        <li class="post-item"><a href="/homelab/arch-linux/">My Arch Linux Setup</a></li>
+        <li class="post-item"><a href="/homelab/hermes-agent/">Experimenting with Hermes AI Agent</a>
+          <span class="post-tag">Work in Progress</span>
+        </li>
+        <li class="post-item"><a href="/homelab/linux-homelab/">My Linux Homelab</a></li>
+        <li class="post-item"><a href="/embedded-security/virtual-smart-lock-security-assessment/">Virtual Smart Lock</a></li>
+        <li class="post-item"><a href="/ctfs/linux-privesc-tryhackme/">Linux PrivEsc</a></li>
+        <li class="post-item"><a href="/malware-notes/tyupkin-padpin/">Tyupkin / Backdoor.Padpin</a></li>
+      </ul>
+    </section>
+
+    <section id="explore" aria-labelledby="explore-title">
+      <h2 class="section-title" id="explore-title">Explore</h2>
+      <div class="grid">
+        <a href="/about/" class="card">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 9a3 3 0 1 0 0-6 3 3 0 1 0 0 6 M4 17v-1a6 4 0 0 1 12 0v1"/></svg>
+          About
+        </a>
+        <a href="/embedded-security/" class="card">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4z M8 8h4v4H8z M7 1v3m6-3v3M7 16v3m6-3v3M1 7h3m-3 6h3m12-6h3m-3 6h3"/></svg>
+          Embedded Security
+        </a>
+        <a href="/hardware-hacking/" class="card">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 11h4l3-8 4 14 3-8 1 2h3"/></svg>
+          Hardware Hacking
+        </a>
+        <a href="/reverse-engineering/" class="card">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l-5 6 5 6 M14 4l5 6-5 6 M12 2L8 18"/></svg>
+          Reverse Engineering
+        </a>
+        <a href="/ctfs/" class="card">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 18V3q3-2 6 0t6 0v8q-3 2-6 0t-6 0"/></svg>
+          CTFs
+        </a>
+        <a href="/homelab/" class="card">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v6H2z M2 12h16v5H2z M5 6h1m2 0h1m-4 8.5h1m2 0h1"/></svg>
+          Homelab
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- ── Footer ── -->
@@ -99,6 +117,5 @@
     </div>
   </footer>
 
-  <script src="bg.js"></script>
 </body>
 </html>
